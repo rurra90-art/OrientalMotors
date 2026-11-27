@@ -187,10 +187,10 @@ table.apl tr.on td{background:var(--hi);color:var(--red2);font-weight:600}
 .spec dt,.spec dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
 .spec dt{color:var(--muted)}.spec dd{font-weight:600}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
-.size{border:1px solid var(--line);padding:12px;font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:#fff;text-align:center}
+.size{border:1px solid var(--line);padding:12px;font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:transparent;text-align:center}
 .size img{display:block;width:100%;aspect-ratio:1/1.35;object-fit:contain;margin:0 0 10px;transition:transform .3s}
 .size:hover img{transform:scale(1.04)}
-.size b{color:#1d1e20!important}
+.size img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
 .size b{display:block;font:600 22px "Barlow Condensed";color:var(--ink)}
 .note{font-size:13px;color:var(--muted);margin-top:22px}
 footer{background:var(--graph);color:#b7bbc1;padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px))}
