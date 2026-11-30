@@ -38,10 +38,12 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 9
 .themebtn{background:none;border:1px solid var(--line);border-radius:2px;padding:7px 12px;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink2)}
 /* portada */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 30%,color-mix(in srgb,var(--red) 9%,transparent),transparent 70%),var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:64px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px 40px;align-items:center;padding-top:48px;padding-bottom:48px;position:relative}
 .hero h1{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;font-size:clamp(46px,6.2vw,88px);line-height:.95;margin:20px 0;text-transform:uppercase;color:var(--ink)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#e30d1a,#b8182a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--ink2);font-size:18px;font-weight:300;max-width:540px;margin:0 0 30px}
+.hero .finder{grid-column:1/-1;box-shadow:0 18px 40px rgba(30,30,30,.10)}
+.vgo{height:40px;padding:0 22px;border:0;background:linear-gradient(90deg,#e30d1a,#b8182a);color:#fff;cursor:pointer;font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .hsearch{display:flex;max-width:560px;background:var(--paper);border:1px solid var(--line);border-radius:3px;box-shadow:0 12px 34px rgba(30,30,30,.08)}
 .hsearch input{flex:1;border:0;background:none;padding:18px 20px;font:400 16px Inter;color:var(--ink);outline:none;min-width:0}
 .hsearch button{border:0;background:linear-gradient(90deg,#e30d1a,#b8182a);color:#fff;padding:0 26px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0 3px 3px 0}
@@ -178,7 +180,8 @@ table.apl tr.on td{background:var(--hi);color:var(--red2);font-weight:600}
 .vrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
 .vrow figure{margin:0}.vrow video{display:block;width:100%;aspect-ratio:9/16;background:#141518;border-radius:6px}
 .vrow figcaption{font:600 15px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-top:8px;text-align:center}
-@media (max-width:900px){.vrow{grid-template-columns:repeat(5,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.vrow figure{scroll-snap-align:start}}
+@media (max-width:900px){#videos{padding:36px 0}.vmain{max-width:560px;margin:0 auto;border-radius:4px}.vrow{grid-template-columns:repeat(5,128px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;justify-content:start}.vrow figure{scroll-snap-align:start}.vrow figcaption{font-size:13px}}
+@media (min-width:901px){.vmain{max-width:1040px;margin:0 auto}.vrow{max-width:1040px;margin-left:auto;margin-right:auto}}
 /* frenos */
 #frenos{background:var(--soft)}
 .blogo{height:64px;margin-bottom:6px}
@@ -206,19 +209,19 @@ footer img{height:38px}
 footer span{font-size:13px}
 @media (max-width:900px){
  .hero .wrap,.head,.ftop,.fluid{grid-template-columns:1fr}
- .heromark{max-width:460px;margin:0 auto}
+ .heromark{max-width:300px;margin:0 auto;padding:4% 0;order:3}.hero .finder{order:2}.hero .wrap{padding-top:28px;padding-bottom:32px}.hero p{font-size:16px;margin-bottom:6px}
  .pillars,.lines,.band .wrap{grid-template-columns:1fr 1fr}
  .steps{grid-template-columns:1fr 1fr}.steps label:nth-child(2){border-right:0}.steps label:nth-child(-n+2){border-bottom:1px solid var(--line)}.steps label::after{display:none}
  .lh{display:none}.pr{grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;padding:12px 14px}.pr .th{grid-row:span 3;width:64px;height:56px}.pr>.c-m,.pr>.c-d,.pr>.c-v{grid-column:2}.pr{grid-template-columns:64px minmax(0,1fr)}.pr .go{grid-column:2;text-align:left}.pr .th{grid-row:span 5}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}.heromark{overflow:hidden}
- .frow{padding:10px 14px}.searchbar input{font-size:15px}.vclear{padding:0 12px}
+ .frow{padding:10px 14px;flex-wrap:wrap}.frow .searchbar{flex-basis:100%}.frow .vclear,.frow .vgo{flex:1}.searchbar input{font-size:15px}.vclear{padding:0 12px}
  .links{display:none}.themebtn{margin-left:auto}
  section{padding:64px 0}
 }
 @media (max-width:560px){
  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .pillars,.lines{grid-template-columns:1fr}
- .searchbar input{font-size:19px}
+ .searchbar input{font-size:16px}.hero p{display:none}.hero h1{font-size:40px;margin:14px 0 4px}
  .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}.size{font-size:10px;word-break:break-all;padding:10px 8px}
  table.apl th:nth-child(3),table.apl td:nth-child(3){display:none}
 }
@@ -239,9 +242,17 @@ footer span{font-size:13px}
   <div class="label up">Hanzo Filter</div>
   <h1 class="up d1">Filtración<br>de <em>precisión</em><br>para el motor</h1>
   <p class="up d2">Elementos filtrantes de aire, aceite, combustible y cabina con estructura sólida y materiales de alta calidad. Máxima eficiencia de filtración y larga vida útil.</p>
-  <form class="hsearch up d3" id="hform"><input id="hq" type="search" placeholder="OEM, referencia MANN o vehículo" autocomplete="off"><button type="submit">Buscar</button></form>
- </div>
+  </div>
  <div class="heromark up d2"><div class="lg"><img class="hl l" src="assets/hz_logo_sin_engranaje.png" alt="Hanzo Filter"><img class="hl d" src="assets/hz_logo_sin_engranaje_dark.png" alt=""><svg class="lgear" viewBox="-60 -60 120 120" aria-hidden="true"><defs><mask id="gm"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><path d="M0 -60V60M-60 0H60" stroke="#000" stroke-width="3.4"/><circle r="44.5" fill="none" stroke="#000" stroke-width="2.2"/></mask></defs><g mask="url(#gm)" fill="currentColor"><path fill-rule="evenodd" d="M0-46a46 46 0 1 1 0 92a46 46 0 1 1 0-92zM0-24a24 24 0 1 0 0 48a24 24 0 1 0 0-48z"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(0)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(45)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(90)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(135)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(180)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(225)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(270)"/><rect x="-7.5" y="-58.5" width="15" height="17" rx="1.2" transform="rotate(315)"/></g></svg></div></div>
+ <div class="finder up d3" id="buscador">
+  <div class="steps">
+   <label><span><i>1</i>Marca</span><select id="vb"><option value="">Todas</option></select></label>
+   <label><span><i>2</i>Modelo</span><select id="vm" disabled><option value="">Todos</option></select></label>
+   <label><span><i>3</i>Año</span><select id="vy" disabled><option value="">Todos</option></select></label>
+   <label><span><i>4</i>Motor</span><select id="ve" disabled><option value="">Todos</option></select></label>
+  </div>
+  <div class="frow"><label class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="OEM, referencia MANN, código o vehículo (ej. hilux 2015)" autocomplete="off"></label><button class="vclear" id="vclear" type="button">Limpiar</button><button class="vgo" id="vgo" type="button">Ver filtros</button></div>
+ </div>
 </div></header>
 <div class="band"><div class="wrap">
  <div><b>502</b><span>Filtros</span></div><div><b>8.848</b><span>Aplicaciones</span></div><div><b>2.927</b><span>Números OEM</span></div><div><b>4</b><span>Líneas de producto</span></div>
@@ -274,16 +285,7 @@ footer span{font-size:13px}
  <div class="lines"><button class="line" type="button" data-go="Aire"><span class="line-icon" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(35 24 24)"><path d="M14 8c0-2 4-4 10-4s10 2 10 4l4 23c0 3-6 5-14 5s-14-2-14-5zM14 8c0 2 4 4 10 4s10-2 10-4M10 31c0 3 6 5 14 5s14-2 14-5M17 12l-2 18M22 13l-1 19M27 13l1 19M32 12l2 18M16 35v6c0 2 3 3 8 3s8-1 8-3v-6M17 40c4 2 10 2 14 0"/></g></svg></span><h3>Aire</h3><p>Retiene polvo y partículas antes de que entren a la cámara de combustión.</p><div class="cnt"><span>237 referencias</span><i>→</i></div></button><button class="line" type="button" data-go="Aceite"><span class="line-icon" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="10" width="24" height="30" rx="4"/><ellipse cx="24" cy="10" rx="12" ry="3"/><circle cx="24" cy="10" r="3"/><path d="M12 30h24"/></svg></span><h3>Aceite</h3><p>Mantiene el lubricante limpio y protege el motor del desgaste prematuro.</p><div class="cnt"><span>106 referencias</span><i>→</i></div></button><button class="line" type="button" data-go="Combustible"><span class="line-icon" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(30 24 24)"><path d="M22 2h4v8h-4zM14 10h20v3H14zM15 15h18v22c0 2-2 4-4 4H19c-2 0-4-2-4-4zM22 41h4v6h-4zM28 20v11"/><circle cx="28" cy="36" r="1"/></g></svg></span><h3>Combustible</h3><p>Bencina y diésel: protege inyectores y bomba de alta presión.</p><div class="cnt"><span>83 referencias</span><i>→</i></div></button><button class="line" type="button" data-go="Cabina / polen"><span class="line-icon" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="1"/><rect x="8" y="16" width="32" height="16"/><path d="M12 17v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14"/></svg></span><h3>Cabina</h3><p>Aire limpio en el habitáculo, libre de polen, polvo y partículas.</p><div class="cnt"><span>76 referencias</span><i>→</i></div></button></div>
 </div></section>
 <section id="catalogo"><div class="wrap">
- <div class="head"><div><div class="label">03 — Catálogo</div><h2>Encuentre su filtro</h2></div><p>Elija su vehículo por marca, modelo, año y motor, o busque por número OEM, referencia MANN o código Hanzo. Cada filtro tiene su ficha técnica.</p></div>
- <div class="finder">
-  <div class="steps">
-   <label><span><i>1</i>Marca</span><select id="vb"><option value="">Todas</option></select></label>
-   <label><span><i>2</i>Modelo</span><select id="vm" disabled><option value="">Todos</option></select></label>
-   <label><span><i>3</i>Año</span><select id="vy" disabled><option value="">Todos</option></select></label>
-   <label><span><i>4</i>Motor</span><select id="ve" disabled><option value="">Todos</option></select></label>
-  </div>
-  <div class="frow"><label class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="OEM, referencia MANN o vehículo" autocomplete="off"></label><button class="vclear" id="vclear" type="button">Limpiar</button></div>
- </div>
+ <div class="head"><div><div class="label">03 — Catálogo</div><h2>Encuentre su filtro</h2></div><p>Resultados del buscador de arriba. Filtre por línea o abra la ficha técnica de cada filtro. <a href="#inicio" style="color:var(--red)">Cambiar vehículo ↑</a></p></div>
  <div class="tabs" id="chips"></div>
  <div class="count" id="count">Cargando catálogo…</div>
  <div class="list" id="grid"></div>
@@ -308,7 +310,8 @@ footer span{font-size:13px}
 const ICON={"Aire": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(35 24 24)\"><path d=\"M14 8c0-2 4-4 10-4s10 2 10 4l4 23c0 3-6 5-14 5s-14-2-14-5zM14 8c0 2 4 4 10 4s10-2 10-4M10 31c0 3 6 5 14 5s14-2 14-5M17 12l-2 18M22 13l-1 19M27 13l1 19M32 12l2 18M16 35v6c0 2 3 3 8 3s8-1 8-3v-6M17 40c4 2 10 2 14 0\"/></g></svg>", "Aceite": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"12\" y=\"10\" width=\"24\" height=\"30\" rx=\"4\"/><ellipse cx=\"24\" cy=\"10\" rx=\"12\" ry=\"3\"/><circle cx=\"24\" cy=\"10\" r=\"3\"/><path d=\"M12 30h24\"/></svg>", "Combustible": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(30 24 24)\"><path d=\"M22 2h4v8h-4zM14 10h20v3H14zM15 15h18v22c0 2-2 4-4 4H19c-2 0-4-2-4-4zM22 41h4v6h-4zM28 20v11\"/><circle cx=\"28\" cy=\"36\" r=\"1\"/></g></svg>", "Cabina / polen": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"13\" width=\"38\" height=\"22\" rx=\"1\"/><rect x=\"8\" y=\"16\" width=\"32\" height=\"16\"/><path d=\"M12 17v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14\"/></svg>"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const N=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const U=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const N=s=>U(s).replace(/[^A-Z0-9]/g,'');
 const YNOW=new Date().getFullYear();
 let P=[],VEH=[],res=[],shown=24,tipo='Todos',q='';
 const S={b:'',m:'',y:'',e:''};
@@ -322,7 +325,12 @@ const eng=v=>[v[2],v[3]].filter(Boolean).join(' ');
 const yrs=v=>(v[4]||'')+'–'+(v[5]||'');
 const vok=v=>(!S.b||v[0]===S.b)&&(!S.m||v[1]===S.m)&&(!S.y||((v[4]||0)<=+S.y&&(v[5]||YNOW)>=+S.y))&&(!S.e||eng(v)===S.e);
 const vf=()=>S.b||S.m||S.y||S.e;
-function prep(){ P.forEach(p=>{ p._k=N([p.c,p.d,p.r,p.t].join(' '))+'|'+p.o.map(N).join('|'); p._w=p.v.map(v=>[v[0],v[1],v[2],v[3]].join(' ')).join(' | ').toUpperCase(); }); VEH=P.flatMap(p=>p.v); }
+function prep(){ P.forEach(p=>{ p._k=N([p.c,p.d,p.r,p.t].join(' '))+'|'+p.o.map(N).join('|'); p._ids=[p.c,p.r,...p.o].map(N).filter(Boolean); p._vw=p.v.map(v=>' '+U([v[0],v[1],v[2],v[3]].join(' '))+' '); p._vn=p._vw.map(N); }); VEH=P.flatMap(p=>p.v); }
+// texto: cada palabra debe estar en el codigo/MANN/OEM o en UNA misma aplicacion (marca, modelo, cilindrada, motor; un año de 4 digitos se compara con el rango)
+const STOP=new Set(['FILTRO','FILTROS','DE','DEL','PARA','EL','LA','DIESEL','BENCINA','GASOLINA','PETROLERO','MOTOR','ANO','HANZO']);
+function tmatch(p,words){ p._hit=null; const rem=words.filter(w=>!((w.n.length>=5||(w.n.length>=3&&/[A-Z]/.test(w.n)))&&p._k.includes(w.n))&&!(w.n.length>=4&&N(p.t).includes(w.n.replace(/ES$|S$/,'')))); if(!rem.length) return true;
+  for(let i=0;i<p.v.length;i++){ const v=p.v[i]; if(vf()&&!vok(v)) continue; if(rem.every(w=>w.y?((v[4]||0)<=w.y&&(v[5]||YNOW)>=w.y):(p._vw[i].includes(w.u)||(w.n.length>=2&&p._vn[i].includes(w.n))))){ p._hit=v; return true; } } return false; }
+function rank(p,qn){ if(!qn) return 2; if(p._ids.includes(qn)) return 0; return p._ids.some(x=>x.startsWith(qn))?1:2; }
 function opts(id,list,val,all){ $(id).innerHTML=`<option value="">${all}</option>`+list.map(x=>`<option${String(x)===String(val)?' selected':''}>${esc(x)}</option>`).join(''); }
 function vsel(){
   opts('vb',[...new Set(VEH.map(v=>v[0]))].sort(),S.b,'Todas');
@@ -335,8 +343,11 @@ function vsel(){
 $('vclear').onclick=()=>{ S.b=S.m=S.y=S.e=''; vsel(); filter(); };
 function chips(){ $('chips').innerHTML=TYPES.map(t=>`<button class="fchip" type="button" aria-pressed="${t===tipo}" data-t="${esc(t)}">${t==='Todos'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>':(ICON[t]||'')}${esc(tname(t))}</button>`).join(''); }
 function filter(){
-  const words=q.trim().split(/\s+/).filter(Boolean);
-  res=P.filter(p=>(tipo==='Todos'||p.t===tipo)&&(!vf()||p.v.some(vok))&&words.every(w=>{ const n=N(w); return n&&(p._k.includes(n)||p._w.includes(w.toUpperCase())); }));
+  const words=U(q).trim().split(/\s+/).filter(Boolean).map(u=>({u,n:N(u),y:/^(19[89]\d|20[0-3]\d)$/.test(u)?+u:0})).filter(w=>w.n&&!STOP.has(w.n));
+  const qn=N(q);
+  res=P.filter(p=>(tipo==='Todos'||p.t===tipo)&&(!vf()||p.v.some(vok))&&(!words.length||tmatch(p,words)));
+  if(qn) res=res.map((p,i)=>[rank(p,qn),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  if(!words.length) P.forEach(p=>p._hit=null);
   shown=30; render();
 }
 let TH={}; const GALC={};
@@ -348,7 +359,7 @@ async function galeria(p){ if(!p.f) return; let g=GALC[p.k]; if(!g){ try{ g=GALC
     $('gal').querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{ $('fmain').querySelector('img').src=fs[i]; $('gal').querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x)); }); } }
 function dims(m){ const s=String(m||''); const k=s.match(/(\d+(?:[.,]\d+)?)\s*X\s*(\d+(?:[.,]\d+)?)(?:\s*X\s*(\d+(?:[.,]\d+)?))?/i); if(k) return k.slice(1).filter(Boolean).join(' × ')+' mm';
   const v=[...s.matchAll(/([\d.,]+)\s*mm/g)].map(x=>x[1]); return v.length?v.slice(0,3).join(' × ')+' mm':'—'; }
-function row(p){ const hit=vf()?p.v.find(vok):null;
+function row(p){ const hit=p._hit||(vf()?p.v.find(vok):null);
   const veh=hit?`<b>${esc([hit[0],hit[1],hit[2],hit[3]].filter(Boolean).join(' '))}</b> ${esc(yrs(hit))}`:`${p.v.length} vehículo${p.v.length===1?'':'s'} · ${[...new Set(p.v.map(v=>v[0]))].slice(0,3).map(esc).join(', ')}`;
   return `<a class="pr" href="#/p/${encodeURIComponent(p.c)}"><div class="th">${ph(p)}</div>
    <div class="c-c"><div class="code">${esc(p.c)}</div><span class="ty">${esc(tname(p.t))}</span></div>
@@ -369,7 +380,8 @@ function render(){
 }
 $('loadmore').onclick=()=>{ shown+=30; render(); };
 let tq; $('q').addEventListener('input',e=>{ clearTimeout(tq); tq=setTimeout(()=>{ q=e.target.value; filter(); },150); });
-$('hform').addEventListener('submit',e=>{ e.preventDefault(); q=$('hq').value; $('q').value=q; filter(); $('catalogo').scrollIntoView({behavior:'smooth'}); });
+const goRes=()=>$('catalogo').scrollIntoView({behavior:'smooth'});
+$('vgo').onclick=goRes; $('q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); clearTimeout(tq); q=e.target.value; filter(); goRes(); } });
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-t],[data-go]'); if(!t||t.tagName==='IMG') return;
   if(t.dataset.t){ tipo=t.dataset.t; chips(); filter(); }
   if(t.dataset.go){ tipo=t.dataset.go; chips(); filter(); $('catalogo').scrollIntoView({behavior:'smooth'}); } });
