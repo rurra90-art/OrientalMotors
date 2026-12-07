@@ -135,6 +135,7 @@ section{padding:96px 0}
 body.det #ficha{display:block}
 body.det main{display:none}
 #fab{display:none}body.fab #fab{display:block}body.fab main{display:none}
+#nuevos{display:none}body.nvp #nuevos{display:block}body.nvp main{display:none}
 .vlink{display:inline-block;margin-top:16px;color:var(--red);font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 #videoslinea .vmain.vsec{margin-top:0}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -285,13 +286,6 @@ footer span{font-size:13px}
  <div class="list" id="grid"></div>
  <button class="loadmore" id="loadmore" type="button" hidden>Ver más filtros</button>
 </div></section>
-<section id="nuevos"><div class="wrap">
- <div class="head"><div><div class="label">Nuevos</div><h2>Filtros nuevos</h2></div><p>Últimas referencias incorporadas a la línea Hanzo. Abra la ficha técnica para ver medidas, OEM y aplicaciones.</p></div>
- <div class="tabs" id="nchips"></div>
- <div class="count" id="ncount"></div>
- <div class="list" id="ngrid"></div>
- <button class="loadmore" id="nmore" type="button" hidden>Ver más nuevos</button>
-</div></section>
 <section id="videoslinea"><div class="wrap">
  <div class="head"><div><div class="label">Videos</div><h2>Videos por línea</h2></div><p>Aire, aceite, combustible, cabina y líquido de frenos: referencias, medidas y aplicaciones de cada línea Hanzo.</p></div>
  <video class="vmain vsec" src="assets/videos/hanzo_principal.webm?v=1795891314" poster="assets/videos/hanzo_principal.jpg?v=1795891314" controls muted playsinline preload="none"></video><div class="vrow"><figure tabindex="0" role="button" aria-label="Ver video en grande"><video src="assets/videos/hanzo_aire.webm?v=1795812254" poster="assets/videos/hanzo_aire.jpg?v=1795812254" muted playsinline preload="none"></video><span class="vplay" aria-hidden="true"></span><figcaption>Aire</figcaption></figure><figure tabindex="0" role="button" aria-label="Ver video en grande"><video src="assets/videos/hanzo_aceite.webm?v=1795812222" poster="assets/videos/hanzo_aceite.jpg?v=1795812222" muted playsinline preload="none"></video><span class="vplay" aria-hidden="true"></span><figcaption>Aceite</figcaption></figure><figure tabindex="0" role="button" aria-label="Ver video en grande"><video src="assets/videos/hanzo_combustible.webm?v=1795812240" poster="assets/videos/hanzo_combustible.jpg?v=1795812240" muted playsinline preload="none"></video><span class="vplay" aria-hidden="true"></span><figcaption>Combustible</figcaption></figure><figure tabindex="0" role="button" aria-label="Ver video en grande"><video src="assets/videos/hanzo_cabina.webm?v=1795812197" poster="assets/videos/hanzo_cabina.jpg?v=1795812197" muted playsinline preload="none"></video><span class="vplay" aria-hidden="true"></span><figcaption>Cabina</figcaption></figure><figure tabindex="0" role="button" aria-label="Ver video en grande"><video src="assets/videos/hanzo_frenos.webm?v=1795812054" poster="assets/videos/hanzo_frenos.jpg?v=1795812054" muted playsinline preload="none"></video><span class="vplay" aria-hidden="true"></span><figcaption>Líquido de frenos</figcaption></figure></div>
@@ -309,6 +303,15 @@ footer span{font-size:13px}
  <p class="note">Valores mínimos exigidos por la norma para cada clase DOT. DOT 4 es compatible con DOT 3 (ambos a base de glicol); no mezclar con DOT 5 (silicona). Reemplazar según el plan de mantención del vehículo.</p>
 </div></section>
 </main>
+<div id="nuevos">
+<section style="padding-top:28px"><div class="wrap"><div class="crumb"><a href="#inicio">← Inicio</a><span>/</span><b>Nuevos</b></div>
+ <div class="head"><div><div class="label">Nuevos</div><h2>Filtros nuevos</h2></div><p>Últimas referencias incorporadas a la línea Hanzo. Abra la ficha técnica para ver medidas, OEM y aplicaciones.</p></div>
+ <div class="tabs" id="nchips"></div>
+ <div class="count" id="ncount"></div>
+ <div class="list" id="ngrid"></div>
+ <button class="loadmore" id="nmore" type="button" hidden>Ver más nuevos</button>
+</div></section>
+</div>
 <div id="fab">
 <section style="padding-bottom:0"><div class="wrap"><div class="crumb"><a href="#inicio">← Inicio</a><span>/</span><b>Fabricación y especificaciones</b></div>
  <div class="head"><div><div class="label">Hanzo Filter</div><h2>Fabricación y especificaciones</h2></div><p>Cómo se fabrican los filtros: estampado, plisado, sellado, ensamble y pruebas.</p></div>
@@ -449,7 +452,8 @@ function ficha(code){
   scrollTo(0,0);
 }
 let lastY=0;
-function route(){ const fb=location.hash==='#fabricacion', era=document.body.classList.contains('fab'); document.body.classList.toggle('fab',fb); if(fb){ document.body.classList.remove('det'); scrollTo(0,0); return; }
+function route(){ const nv=location.hash==='#nuevos'; document.body.classList.toggle('nvp',nv); if(nv){ document.body.classList.remove('det','fab'); scrollTo(0,0); return; }
+  const fb=location.hash==='#fabricacion', era=document.body.classList.contains('fab'); document.body.classList.toggle('fab',fb); if(fb){ document.body.classList.remove('det'); scrollTo(0,0); return; }
   if(era){ const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)); requestAnimationFrame(()=>el?el.scrollIntoView():scrollTo(0,0)); }
   const m=location.hash.match(/^#\/p\/(.+)$/);
   if(m){ if(!document.body.classList.contains('det')) lastY=scrollY; if(P.length) ficha(decodeURIComponent(m[1])); }
