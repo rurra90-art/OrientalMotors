@@ -1004,6 +1004,8 @@ $('menubtn').onclick=()=>$('menubtn').setAttribute('aria-expanded',document.body
 document.addEventListener('click',e=>{ if(!e.target.closest('nav')||e.target.closest('.links a,.brand')){ document.body.classList.remove('menu'); $('menubtn').setAttribute('aria-expanded','false'); } });
 // 29-12 Rodrigo: al abrir la pagina siempre parte en el inicio; el navegador recordaba .../#nuevos como portada
 if(location.hash==='#nuevos') history.replaceState(null,'',location.pathname+location.search);
+// 29-12 Rodrigo: primero los que tienen foto, partiendo por aire (aire, aceite, combustible, cabina, frenos); despues los sin foto en el mismo orden
+P.sort((a,b)=>(TH[b.c]?1:0)-(TH[a.c]?1:0)||(TORD[a.t]||9)-(TORD[b.t]||9));
 prep(); vsel(); filter(); route(); nuevos(); cotSave();
 </script>
 
