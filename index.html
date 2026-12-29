@@ -462,6 +462,42 @@ body.cot #cotbg{opacity:1;pointer-events:auto}body.cot #cot{transform:none}
 .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}.size{min-width:0;padding:12px 6px;font-size:10px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .fbox .sizes{margin-top:auto}.fbox{display:flex;flex-direction:column}.fbox .spec{margin-bottom:22px}
 @media (max-width:900px){.fluid{grid-template-columns:minmax(0,1fr)}.fbox{padding:22px 16px}.fbox .big{font-size:120px;top:-14px}.size{padding:10px 4px;font-size:9px}.size b{font-size:19px}}
+/* movil 29-12: menu, buscador fijo, lineas en una fila, tarjetas compactas */
+.menubtn,.strip button.solo-m,table.apl .mc{display:none}
+@media (max-width:900px){
+ nav{z-index:35}.menubtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;flex:none}.menubtn svg{width:22px;height:22px}
+ .nav{height:60px;gap:8px}.nav .brand{margin-right:auto}.nav .cotbtn{margin-left:0}.nav .cotbtn,.nav .themebtn{height:44px}
+ body.menu .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;background:var(--paper);border-bottom:3px solid var(--red);box-shadow:0 18px 30px rgba(0,0,0,.18)}
+ .links a{padding:16px;border-top:1px solid var(--line);white-space:normal}.links a::after{display:none}
+ .sbar{position:sticky;top:0}
+ #catalogo,#frenos,#nuevos{scroll-margin-top:76px}.ftop{grid-template-columns:minmax(0,1fr)}.ftop>*{min-width:0}
+ .strip .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;padding:0}
+ .strip button.solo-m{display:flex}.strip button{min-width:0;flex-direction:column;gap:5px;padding:10px 2px;min-height:58px;letter-spacing:.02em;font-size:12px}
+ .strip .wrap>*:last-child{border-right:0}
+ #chips,.stats,.strip .lg2{display:none}
+ .sidetog span{font-size:18px;line-height:1;transition:transform .2s}.side.open .sidetog span{transform:rotate(180deg)}
+ .side select,.side .inp input,.side .med input,.side .med select{height:46px;font-size:16px}.side .btn{height:44px;padding:0 18px;font-size:13px}.side .inp button{width:48px}.side .seg button{height:44px}
+ .side .acts2 .btn{flex:1;justify-content:center}
+ .afilter input{font-size:16px}.pager button{min-width:44px;height:44px}
+}
+@media (max-width:560px){
+ .themebtn,.cotbtn{width:44px;height:44px}
+ .strip button{font-size:11px;padding:8px 1px}.strip svg{width:24px;height:24px}
+ .tbar{margin:12px 0 10px;gap:8px;flex-wrap:nowrap}.count{font-size:14px;min-width:0}.tools{width:auto;gap:8px;flex:none}
+ .srt{font-size:0;gap:0;letter-spacing:0}.srt select{height:44px;max-width:150px;font-size:16px}.vw button{width:42px;height:42px}
+ .content .pr{grid-template-columns:96px minmax(0,1fr);gap:0 12px;padding:12px}.content .pr .th{width:96px;height:96px;align-self:start}
+ .content .pr .c-c{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.pr .code{font-size:20px;overflow-wrap:anywhere}.pr .ty{margin-top:0;letter-spacing:.06em;flex:none}
+ .content .pr .acts{gap:12px;margin-top:8px}.addq{min-height:40px;padding:0 14px;font-size:11px}.qbox button{height:40px;width:36px}.qbox input{height:40px;font-size:16px}
+ .content .pr .go{letter-spacing:.04em;font-size:12px;margin-left:auto}.pr .go .lg{display:none}
+ .list.gv .pr{display:flex;flex-direction:column}.list.gv .pr .th{width:100%}.list.gv .pr .c-c{display:block}.list.gv .pr .go{display:none}.list.gv .pr .acts{margin-top:auto;padding-top:8px}
+ .content section{padding-bottom:32px}.content .head{margin-bottom:8px;gap:8px}.content .head p{font-size:14px}.crumb{margin-bottom:14px}
+ .gal{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal button{flex:0 0 66px}
+ .fadd .qty button{width:46px;height:46px}.fadd .qty input{height:46px;font-size:16px}.fadd .red{flex:1 1 100%;min-height:50px;font-size:13px}
+ .fact button{flex:1;min-height:44px}
+ table.apl th,table.apl td{padding:10px 8px}table.apl th:nth-child(2),table.apl td:nth-child(2){display:none}table.apl th:nth-child(3),table.apl td:nth-child(3){display:table-cell;overflow-wrap:anywhere}table.apl .mc{display:block;font-size:12px;color:var(--muted)}table.apl td:last-child{white-space:nowrap}
+}
+@media (max-width:374px){.content .pr .c-c{display:block}.content .pr .go{display:none}.sbar .frow .vgo{padding:0 9px}}
+@media (max-width:350px){.vw{display:none}}
 </style>
 </head>
 <body>
@@ -471,15 +507,16 @@ body.cot #cotbg{opacity:1;pointer-events:auto}body.cot #cot{transform:none}
  <a class="brand" href="#" aria-label="Hanzo Filter"><img class="l" src="assets/hanzo_logo_t.png" alt="Hanzo"><img class="d" src="assets/hanzo_logo_t.png" alt=""></a>
  <div class="links"><a href="#nuevos">Nuevos</a><a href="#catalogo" data-home>Catálogo</a><a href="#frenos">Líquido de frenos</a><a href="#fabricacion">Fabricación y especificaciones</a></div>
  <button class="cotbtn" id="cotbtn" type="button" aria-label="Cotización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 11h6M9 15h6"/></svg><span>Cotización</span><b id="cotn" hidden>0</b></button>
- <button class="themebtn" id="theme" type="button">Modo oscuro</button>
+ <button class="themebtn" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+ <button class="menubtn" id="menubtn" type="button" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 <div class="sbar" id="buscador"><div class="wrap">
  <span class="stit">Busca tu <b>filtro</b></span>
  <div class="frow"><label class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Código Hanzo, referencia MANN, OEM o vehículo (ej. hilux 2015)" autocomplete="off" aria-autocomplete="list" aria-controls="sug"></label><button class="vgo" id="vgo" type="button">Buscar</button><div class="sug" id="sug" role="listbox" hidden></div></div>
 </div></div>
-<div class="strip"><div class="wrap"><button type="button" data-go="Aire" data-strip="Aire"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(35 24 24)"><path d="M14 8c0-2 4-4 10-4s10 2 10 4l4 23c0 3-6 5-14 5s-14-2-14-5zM14 8c0 2 4 4 10 4s10-2 10-4M10 31c0 3 6 5 14 5s14-2 14-5M17 12l-2 18M22 13l-1 19M27 13l1 19M32 12l2 18M16 35v6c0 2 3 3 8 3s8-1 8-3v-6M17 40c4 2 10 2 14 0"/></g></svg><span>Aire</span></button><button type="button" data-go="Aceite" data-strip="Aceite"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="10" width="24" height="30" rx="4"/><ellipse cx="24" cy="10" rx="12" ry="3"/><circle cx="24" cy="10" r="3"/><path d="M12 30h24"/></svg><span>Aceite</span></button><button type="button" data-go="Combustible" data-strip="Combustible"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(30 24 24)"><path d="M22 2h4v8h-4zM14 10h20v3H14zM15 15h18v22c0 2-2 4-4 4H19c-2 0-4-2-4-4zM22 41h4v6h-4zM28 20v11"/><circle cx="28" cy="36" r="1"/></g></svg><span>Combustible</span></button><button type="button" data-go="Cabina / polen" data-strip="Cabina / polen"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="1"/><rect x="8" y="16" width="32" height="16"/><path d="M12 17v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14"/></svg><span>Cabina</span></button><button type="button" data-go="Líquido de frenos" data-strip="Líquido de frenos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h12v6H18zM16 12h16l2 6v22a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V18z"/><path d="M24 22c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/></svg><span>Líquido de frenos</span></button></div></div>
+<div class="strip"><div class="wrap"><button type="button" class="solo-m" data-go="Todos" data-strip="Todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Todos</span></button><button type="button" data-go="Aire" data-strip="Aire"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(35 24 24)"><path d="M14 8c0-2 4-4 10-4s10 2 10 4l4 23c0 3-6 5-14 5s-14-2-14-5zM14 8c0 2 4 4 10 4s10-2 10-4M10 31c0 3 6 5 14 5s14-2 14-5M17 12l-2 18M22 13l-1 19M27 13l1 19M32 12l2 18M16 35v6c0 2 3 3 8 3s8-1 8-3v-6M17 40c4 2 10 2 14 0"/></g></svg><span>Aire</span></button><button type="button" data-go="Aceite" data-strip="Aceite"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="10" width="24" height="30" rx="4"/><ellipse cx="24" cy="10" rx="12" ry="3"/><circle cx="24" cy="10" r="3"/><path d="M12 30h24"/></svg><span>Aceite</span></button><button type="button" data-go="Combustible" data-strip="Combustible"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(30 24 24)"><path d="M22 2h4v8h-4zM14 10h20v3H14zM15 15h18v22c0 2-2 4-4 4H19c-2 0-4-2-4-4zM22 41h4v6h-4zM28 20v11"/><circle cx="28" cy="36" r="1"/></g></svg><span>Combustible</span></button><button type="button" data-go="Cabina / polen" data-strip="Cabina / polen"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="1"/><rect x="8" y="16" width="32" height="16"/><path d="M12 17v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14"/></svg><span>Cabina</span></button><button type="button" data-go="Líquido de frenos" data-strip="Líquido de frenos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h12v6H18zM16 12h16l2 6v22a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V18z"/><path d="M24 22c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/></svg><span><span class="lg2">Líquido de </span>frenos</span></button></div></div>
 <div class="wrap shell">
-<aside class="side" id="side"><button class="sidetog" type="button" id="sidetog">Filtros de búsqueda <span>▾</span></button><div class="sbody">
+<aside class="side" id="side"><button class="sidetog" type="button" id="sidetog">Buscar por vehículo o medida <span>▾</span></button><div class="sbody">
  <a class="nvbtn" href="#nuevos"><i>★</i>Filtros nuevos<small id="nvn"></small></a>
  <h3>Búsqueda por aplicación</h3>
  <div class="sel">
@@ -717,7 +754,7 @@ $('mclear').onclick=()=>{ mvacia(); filter(); };
 function mroscas(){ const c={}; P.forEach(p=>{ if(p.dm&&p.dm.r) c[p.dm.r]=(c[p.dm.r]||0)+1; }); $('m_rosca').innerHTML='<option value="">Todas</option>'+Object.keys(c).sort().map(r=>`<option value="${esc(r)}">${esc(r.replace('x',' x ').replace('.',','))} (${c[r]})</option>`).join(''); }
 $('sidetog').onclick=()=>$('side').classList.toggle('open');
 if(matchMedia('(max-width:560px)').matches) $('q').placeholder='Código, OEM o vehículo (ej. hilux 2015)';
-const nfilt=()=>{ const n=['vt','vb','vm','vc','vy','ve'].filter(i=>$(i)&&$(i).value&&$(i).value!=='Todos').length+(($('qc')||{}).value?1:0)+(($('qo')||{}).value?1:0); $('sidetog').firstChild.textContent='Filtros de búsqueda'+(n?' ('+n+')':'')+' '; };
+const nfilt=()=>{ const n=['vt','vb','vm','vc','vy','ve'].filter(i=>$(i)&&$(i).value&&$(i).value!=='Todos').length+(($('qc')||{}).value?1:0)+(($('qo')||{}).value?1:0); $('sidetog').firstChild.textContent='Buscar por vehículo o medida'+(n?' ('+n+')':'')+' '; };
 document.addEventListener('change',nfilt); document.addEventListener('input',e=>{ if(e.target.id==='qc'||e.target.id==='qo') nfilt(); }); $('vclear').addEventListener('click',()=>setTimeout(nfilt,0));
 
 function chips(){ if($('vt')) $('vt').value=tipo; document.querySelectorAll('[data-strip]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.strip===tipo)); $('chips').innerHTML=TYPES.map(t=>`<button class="fchip" type="button" aria-pressed="${t===tipo}" data-t="${esc(t)}">${t==='Todos'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>':(ICON[t]||'')}${esc(tname(t))}</button>`).join(''); }
@@ -749,7 +786,7 @@ function row(p){ const hit=p._hit||(vf()?p.v.find(vok):null);
    <div class="c-m"><span class="mann${p.rx?' nx':''}"${p.rx?' title="Referencia equivalente: no figura en el catálogo MANN-FILTER"':''}>${esc(p.r||'—')}</span></div>
    <div class="c-d"><span class="dim">${esc(p.fr?'DOT '+p.dot+' · '+p.vol:dims(p))}</span>${difHTML(p)}<span class="oem">${esc(p.o[0]||'')}</span></div>
    <div class="c-v"><span class="veh">${veh}</span></div>
-   <div class="acts"><div data-acts="${esc(p.c)}">${actsHTML(p.c)}</div><span class="go">Ficha técnica →</span></div></a>`; }
+   <div class="acts"><div data-acts="${esc(p.c)}">${actsHTML(p.c)}</div><span class="go">Ficha<span class="lg"> técnica</span> →</span></div></a>`; }
 function render(){
   const lab=[S.b,S.m,S.c,S.y,S.e,CQ&&'código '+CQ,OQ&&'OEM / equivalente '+OQ,MD&&mdLab()].filter(Boolean).join(' · ');
   $('count').innerHTML=`<b>${res.length.toLocaleString('es-CL')}</b> ${tipo==='Líquido de frenos'?'producto':'filtro'}${res.length===1?'':'s'}${lab?' para '+esc(lab):''}`;
@@ -817,7 +854,7 @@ function ficha(code){
   const aplHTML=f=>{ const F=f.toUpperCase(); const out=brands.map(b=>{ const rows=by[b].filter(v=>!F||[b,v[1],v[2],v[3]].join(' ').toUpperCase().includes(F)).sort((x,y)=>(x[1]+x[4]).localeCompare(y[1]+y[4])); if(!rows.length) return '';
       const open=!!F;
       return `<details class="brand"${open?' open':''}><summary>${esc(b)} <i>${rows.length} vehículo${rows.length===1?'':'s'}</i></summary><table class="apl"><thead><tr><th>Modelo</th><th>Cilindrada</th><th>Motor</th><th>Años</th></tr></thead><tbody>`+
-      rows.map(v=>`<tr${S.m&&vok(v)?' class="on"':''}><td>${esc(v[1])}</td><td>${esc(v[2]||'—')}</td><td>${esc(v[3]||'—')}</td><td>${esc(yrs(v))}</td></tr>`).join('')+'</tbody></table></details>'; }).join('');
+      rows.map(v=>`<tr${S.m&&vok(v)?' class="on"':''}><td>${esc(v[1])}${v[2]?`<small class="mc">${esc(v[2])}</small>`:''}</td><td>${esc(v[2]||'—')}</td><td>${esc(v[3]||'—')}</td><td>${esc(yrs(v))}</td></tr>`).join('')+'</tbody></table></details>'; }).join('');
     return out||'<div class="empty">Sin vehículos para ese texto.</div>'; };
   $('fwrap').innerHTML=`<div class="crumb"><a data-back>← Catálogo</a><span>/</span><span>${esc(tname(p.t))}</span><span>/</span><b>${esc(p.c)}</b></div>
   <div class="ftop"><div><div class="fimg" id="fmain">${ph(p)}${p.f&&!p.fr?'<span class="note">Imagen referencial</span>':''}</div><div class="gal" id="gal"></div></div>
@@ -924,9 +961,9 @@ async function cotExcel(){ const it=Object.keys(COT).map(c=>[P.find(p=>p.c===c),
   btn.disabled=false; btn.textContent='Descargar cotización (Excel)'; }
 $('cotxl').onclick=cotExcel;
 let lastY=0;
-function route(){ const nv=location.hash==='#nuevos'; if($('nvn')) $('nvn').textContent=P.filter(p=>p.nv).length+NSF.length; document.body.classList.toggle('nvp',nv); if(nv){ document.body.classList.remove('det','fab'); scrollTo(0,0); return; }
+function route(){ document.body.classList.remove('menu'); $('menubtn').setAttribute('aria-expanded','false'); const eraN=document.body.classList.contains('nvp'), nv=location.hash==='#nuevos'; if($('nvn')) $('nvn').textContent=P.filter(p=>p.nv).length+NSF.length; document.body.classList.toggle('nvp',nv); if(nv){ document.body.classList.remove('det','fab'); scrollTo(0,0); return; }
   const fb=location.hash==='#fabricacion', era=document.body.classList.contains('fab'); document.body.classList.toggle('fab',fb); if(fb){ document.body.classList.remove('det'); scrollTo(0,0); return; }
-  if(era){ const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)); requestAnimationFrame(()=>el?el.scrollIntoView():scrollTo(0,0)); }
+  if(era||eraN){ const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)); requestAnimationFrame(()=>el?el.scrollIntoView():scrollTo(0,0)); }
   const m=location.hash.match(/^#\/p\/(.+)$/);
   if(m){ if(!document.body.classList.contains('det')) lastY=scrollY; if(P.length) ficha(decodeURIComponent(m[1])); }
   else if(document.body.classList.contains('det')){ document.body.classList.remove('det'); if(location.hash==='#catalogo'||!location.hash) requestAnimationFrame(()=>scrollTo(0,lastY)); } }
@@ -963,6 +1000,10 @@ P=[{"c": "HZ0029406", "d": "FILTRO COMBUSTIBLE WK940/6", "t": "Combustible", "r"
 const FRS={'3':['≥ 205 °C','≥ 140 °C','≤ 1.500 mm²/s'],'4':['≥ 230 °C','≥ 155 °C','≤ 1.800 mm²/s']};
 [['3','0250','250 ml'],['3','0500','500 ml'],['3','1000','1 L'],['4','0250','250 ml'],['4','0500','500 ml'],['4','1000','1 L']].forEach(([d,v,l])=>{ const c=`HZ003DOT${d}X${v}`;
   TH[c]='assets/frenos/'+c+'.webp'; P.push({c,d:`LÍQUIDO DE FRENOS DOT ${d} ${l}`,t:'Líquido de frenos',r:'',m:'',o:[],v:[],f:1,k:null,fr:1,dot:d,vol:l}); });
+$('menubtn').onclick=()=>$('menubtn').setAttribute('aria-expanded',document.body.classList.toggle('menu'));
+document.addEventListener('click',e=>{ if(!e.target.closest('nav')||e.target.closest('.links a,.brand')){ document.body.classList.remove('menu'); $('menubtn').setAttribute('aria-expanded','false'); } });
+// 29-12 Rodrigo: al abrir la pagina siempre parte en el inicio; el navegador recordaba .../#nuevos como portada
+if(location.hash==='#nuevos') history.replaceState(null,'',location.pathname+location.search);
 prep(); vsel(); filter(); route(); nuevos(); cotSave();
 </script>
 
